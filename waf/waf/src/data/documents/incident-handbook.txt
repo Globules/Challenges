@@ -1,0 +1,10 @@
+INCIDENT RESPONSE HANDBOOK
+Version 4.2
+
+1. Record the initial report and assign an incident owner.
+2. Preserve relevant evidence before making production changes.
+3. Establish a private response channel for severity-one incidents.
+4. Publish stakeholder updates at the agreed cadence.
+5. Complete the retrospective within five working days.
+
+Emergency contacts are maintained in the corporate directory.

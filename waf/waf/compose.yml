@@ -1,0 +1,71 @@
+name: waf
+
+services:
+  origin:
+    image: waf-origin
+    build:
+      context: .
+      target: origin
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    expose:
+      - "9000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 9000), 2).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+      start_period: 2s
+    networks:
+      - backend
+
+  edge:
+    image: waf-edge
+    build:
+      context: .
+      target: edge
+    depends_on:
+      origin:
+        condition: service_healthy
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    ports:
+      - "80:8080"
+    networks:
+      - frontend
+      - backend
+
+  media:
+    image: waf-media
+    build:
+      context: .
+      target: media
+    depends_on:
+      origin:
+        condition: service_healthy
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    ports:
+      - "8081:8081"
+    networks:
+      - frontend
+      - backend
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    internal: true

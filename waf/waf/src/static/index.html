@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="waf-media-port" content="8081">
+  <title>waf — document workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#overview" aria-label="waf home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/static/arden-mark.svg" data-media-asset="/static/arden-mark.svg" alt="">
+        </span>
+        <span><strong>waf</strong><small>Document workspace</small></span>
+      </a>
+
+      <nav class="primary-nav">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-view="documents">
+          <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>
+          All documents
+          <span class="nav-count" id="document-count">5</span>
+        </button>
+        <button class="nav-item" data-view="starred">
+          <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9z"/></svg>
+          Starred
+        </button>
+        <button class="nav-item" data-view="activity">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          Activity
+        </button>
+
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item" data-view="compatibility">
+          <svg viewBox="0 0 24 24"><path d="M8 3h8v4H8zM5 7h14v13H5zM9 11h6M9 15h4"/></svg>
+          Compatibility
+        </button>
+      </nav>
+
+      <div class="storage-card">
+        <div class="storage-heading"><span>Workspace storage</span><strong>36%</strong></div>
+        <div class="storage-track"><span></span></div>
+        <small>18.2 GB of 50 GB used</small>
+      </div>
+
+      <button class="profile-button" id="profile-button" aria-expanded="false">
+        <span class="avatar">JD</span>
+        <span class="profile-copy"><strong>John Doe</strong><small>Operations</small></span>
+        <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+      </button>
+      <div class="profile-menu" id="profile-menu" hidden>
+        <strong>John Doe</strong>
+        <span>john.doe@arden.test</span>
+        <span>Operations Coordinator</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><img src="/static/arden-mark.svg" data-media-asset="/static/arden-mark.svg" alt=""></span><strong>waf</strong></div>
+        <label class="global-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Search documents, owners or collections" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="topbar-meta">
+          <span class="status-dot"></span>
+          <span>Arden Systems</span>
+        </div>
+      </header>
+
+      <section class="content" id="content" aria-live="polite">
+        <div class="loading-state">
+          <span class="loader"></span>
+          <p>Loading workspace…</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="preview-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+      <header class="modal-header">
+        <div>
+          <span class="eyebrow" id="preview-kind">DOCUMENT PREVIEW</span>
+          <h2 id="preview-title">Document</h2>
+        </div>
+        <button class="icon-button" id="close-preview" aria-label="Close preview">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="preview-toolbar">
+        <span id="preview-meta"></span>
+        <div>
+          <button class="button secondary compact" id="share-preview">Copy link</button>
+          <button class="button primary compact" id="download-preview">Download</button>
+        </div>
+      </div>
+      <pre class="document-preview" id="preview-content"></pre>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
