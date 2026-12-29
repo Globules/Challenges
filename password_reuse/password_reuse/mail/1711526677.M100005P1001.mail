@@ -1,0 +1,16 @@
+From: Monitoring <alerts@internal.corp>
+To: challenge@lab.internal
+Subject: Nightly backup report
+Date: Fri, 27 Mar 2026 15:45:00 +0000
+Message-ID: <177508244983.1908.5958157000627665280@internal.corp>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Backup job summary for validation nodes:
+
+Status: SUCCESS
+Scope: /etc, service configuration, application directories
+Retention: 7 days
+
+This is an automated message.

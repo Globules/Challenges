@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Arcade — Leaderboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .lb-table { width:100%; border-collapse:collapse; margin-top:28px; }
+    .lb-table th {
+      text-align:left; font-size:0.72rem; font-weight:700;
+      letter-spacing:0.08em; text-transform:uppercase;
+      color:var(--text-muted); padding:8px 14px;
+      border-bottom:1px solid var(--border);
+    }
+    .lb-table td { padding:12px 14px; font-size:0.88rem; border-bottom:1px solid var(--border); }
+    .lb-table tr:last-child td { border-bottom:none; }
+    .lb-table tr:hover td { background:var(--surface-2); }
+    .rank-1 td:first-child { color:#fbbf24; font-weight:800; }
+    .rank-2 td:first-child { color:#94a3b8; font-weight:700; }
+    .rank-3 td:first-child { color:#b45309; font-weight:700; }
+    .score-val { color:var(--accent); font-weight:700; font-family:monospace; }
+    .username-cell { font-family:monospace; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">🐍</span>
+        <h1>Arcade</h1>
+      </div>
+      <nav class="top-nav">
+        <a href="/">Home</a>
+        <a href="/play">Play</a>
+        <a href="/leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section">
+      <div class="section-heading">
+        <p class="eyebrow">Hall of fame</p>
+        <h2>Global Leaderboard</h2>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Username</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in entries %}
+            <tr class="rank-{{ loop.index }}">
+              <td>{{ loop.index }}</td>
+              <td class="username-cell">{{ entry.username }}</td>
+              <td class="score-val">{{ entry.score }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" style="color:var(--text-muted);text-align:center;padding:32px">No entries yet. Be the first!</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:18px;text-align:center">
+        <a href="/play" class="primary-btn">Play now →</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

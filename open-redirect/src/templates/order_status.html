@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Order status • Crumble &amp; Co.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f2eb;
+      --panel: #fffdf9;
+      --text: #2b1d16;
+      --muted: #7b6153;
+      --line: #eadfce;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 38px 20px 48px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(35, 24, 18, 0.08);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+    .meta,
+    .note {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .status-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      padding: 18px;
+    }
+    .status-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .timeline {
+      margin-top: 22px;
+      padding-left: 18px;
+      color: #564438;
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <p class="eyebrow">Order lookup</p>
+      <h1>Reference {{ order_ref }}</h1>
+      <p class="meta">This page is generated from the customer lookup flow so support can review the same order state the customer sees.</p>
+
+      <div class="status-grid">
+        <section class="status-card">
+          <strong>Payment</strong>
+          <span>Confirmed</span>
+        </section>
+        <section class="status-card">
+          <strong>Kitchen</strong>
+          <span>Prepared for dispatch</span>
+        </section>
+        <section class="status-card">
+          <strong>Delivery</strong>
+          <span>Estimated before 8:00 PM</span>
+        </section>
+      </div>
+
+      <ol class="timeline">
+        <li>Order confirmed by bakery concierge.</li>
+        <li>Batch assigned for next oven cycle.</li>
+        <li>Driver dispatch window updated automatically.</li>
+      </ol>
+
+      <p class="note">If your timeline looks unusual after a refresh, share this page link with support so they can review it directly.</p>
+    </div>
+  </div>
+
+  <script>
+    const goto = location.hash.slice(1);
+
+    if (goto.startsWith('https:') || goto.startsWith('http:')) {
+      location = goto;
+    }
+  </script>
+</body>
+</html>

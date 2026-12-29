@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inventr — Marcus Hale Prototypes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Google tag (gtag.js) — vulnerable to prototype pollution via URL params -->
+  <script src="{{ url_for('static', filename='gtag.js') }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <p class="eyebrow">Independent inventor</p>
+          <h1>Marcus Hale</h1>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="#catalog">Catalog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Hardware · Firmware · Industrial design</p>
+        <h2>Production-ready prototypes, available to order.</h2>
+        <p class="hero-text">
+          Six years of independent R&amp;D. Every product here is tested,
+          documented and manufactured in small batches on request.
+          Lead times are honest. No vaporware.
+        </p>
+        <div class="hero-points">
+          <span>Small-batch manufacturing</span>
+          <span>Full documentation</span>
+          <span>EU shipping</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-image"></div>
+        <div class="hero-card-body">
+          <p class="eyebrow">Most requested</p>
+          <h3>AeroDesk Pro</h3>
+          <p>Posture-aware motorised desk. Entering production batch #3.</p>
+          <strong>From 1 290 € — 8–12 weeks lead time</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="container section">
+      <div class="section-heading">
+        <p class="eyebrow">Available now</p>
+        <h2>Product catalog</h2>
+      </div>
+      <div class="product-grid">
+        {% for p in prototypes %}
+        <article class="product-card">
+          <div class="product-visual visual-{{ p.category | lower | replace(' ', '') }}"></div>
+          <div class="product-body">
+            <span class="product-badge">{{ p.category }}</span>
+            <p class="product-id">REF {{ p.id }}</p>
+            <h3>{{ p.name }}</h3>
+            <p class="proto-tagline">{{ p.tagline }}</p>
+            <p>{{ p.description }}</p>
+            <ul class="spec-list">
+              {% for s in p.specs %}
+              <li>{{ s }}</li>
+              {% endfor %}
+            </ul>
+            <div class="product-footer">
+              <div>
+                <strong class="price">{{ p.price }}</strong>
+                <span class="lead">Lead time: {{ p.lead }}</span>
+              </div>
+              <a href="/order/{{ p.id }}" class="order-btn">Order →</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="about" class="container section story-grid">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Built carefully. Shipped honestly.</h2>
+        <p>
+          Every product starts as a personal frustration. I prototype, test and
+          iterate until it's worth selling. Batches are small by design —
+          quality over volume. All orders include full build documentation and
+          a 12-month warranty.
+        </p>
+      </div>
+      <div class="info-panel">
+        <div>
+          <span class="info-number">4</span>
+          <p>Products currently in active production batches</p>
+        </div>
+        <div>
+          <span class="info-number">12 mo</span>
+          <p>Warranty included on every order, no questions asked</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container section faq-strip">
+      <div>
+        <p class="eyebrow">Questions?</p>
+        <h2>Get in touch before you order.</h2>
+        <p>Custom configurations, bulk pricing, or technical questions — use the form. I reply within 48 h.</p>
+      </div>
+      <form id="contactForm" class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <label for="fname">Name</label>
+          <input id="fname" type="text" placeholder="Your name" autocomplete="off">
+        </div>
+        <div class="form-row">
+          <label for="fmessage">Message</label>
+          <textarea id="fmessage" rows="4" placeholder="Describe your request or paste your order URL for review…"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="furl">Order / page URL to review <span class="hint">(optional — share a link for the team to check)</span></label>
+          <input id="furl" type="text" placeholder="http://…">
+        </div>
+        <button type="submit" class="primary-btn" onclick="submitContact()">Send message</button>
+        <p id="contactStatus" class="contact-status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

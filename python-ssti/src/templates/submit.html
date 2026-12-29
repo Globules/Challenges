@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Arcade — Score submitted</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">🐍</span>
+        <h1>Arcade</h1>
+      </div>
+      <nav class="top-nav">
+        <a href="/">Home</a>
+        <a href="/play">Play</a>
+        <a href="/leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section">
+      <div style="max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px">
+        <p class="eyebrow">Submission result</p>
+        <div id="result">{{ rendered | safe }}</div>
+        <div style="margin-top:24px;display:flex;gap:12px">
+          <a href="/play" class="primary-btn">Play again</a>
+          <a href="/leaderboard" class="order-btn">Leaderboard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

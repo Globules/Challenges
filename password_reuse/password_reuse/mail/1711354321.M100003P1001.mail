@@ -1,0 +1,17 @@
+From: Platform Engineering <platform@internal.corp>
+To: challenge@lab.internal
+Subject: Scheduled maintenance window
+Date: Wed, 25 Mar 2026 10:53:00 +0000
+Message-ID: <177508244983.1908.14908046452743142814@internal.corp>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+There will be a short maintenance window on the validation hosts tonight betw=
+een 22:00 and 22:30 UTC for package updates and service restarts.
+
+No action is required from application users.
+
+Platform Engineering

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Arcade — Snake</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">🐍</span>
+        <h1>Arcade</h1>
+      </div>
+      <nav class="top-nav">
+        <a href="/">Home</a>
+        <a href="/play">Play</a>
+        <a href="/leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Classic arcade · Server-side scoring</p>
+        <h2>Think you can top the board?</h2>
+        <p class="hero-text">
+          Play Snake, rack up points and submit your score.
+          Top players are immortalised on the global leaderboard.
+        </p>
+        <div class="hero-points">
+          <span>Real-time gameplay</span>
+          <span>Global leaderboard</span>
+          <span>Server-side scoring</span>
+        </div>
+        <a href="/play" class="primary-btn" style="margin-top:24px;display:inline-block">Play now →</a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-image snake-preview">
+          <canvas id="previewCanvas" width="200" height="200"></canvas>
+        </div>
+        <div class="hero-card-body">
+          <p class="eyebrow">Current #1</p>
+          <h3>SnakeGod</h3>
+          <p>420 points — can you beat it?</p>
+          <a href="/leaderboard" class="order-btn">View leaderboard →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" style="border-top:1px solid var(--border)">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>Simple rules</h2>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-visual" style="background:linear-gradient(135deg,#1a2a1a,#3a6a2a)"></div>
+          <div class="product-body">
+            <span class="product-badge">Step 1</span>
+            <h3>Play the game</h3>
+            <p class="hero-text">Use arrow keys or WASD. Eat the apple to grow and score points. Don't hit the walls or yourself.</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" style="background:linear-gradient(135deg,#2a1a2a,#6a2a6a)"></div>
+          <div class="product-body">
+            <span class="product-badge">Step 2</span>
+            <h3>Submit your score</h3>
+            <p class="hero-text">When the game ends, enter your username and submit. Your entry is processed and recorded server-side.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const c = document.getElementById("previewCanvas");
+    const ctx = c.getContext("2d");
+    const snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10},{x:7,y:10}];
+    const dirs = [{x:1,y:0},{x:0,y:1},{x:-1,y:0},{x:0,y:-1}];
+    let di = 0, food = {x:15,y:5};
+    function tick() {
+      const d = dirs[di], h = snake[0];
+      const nx = (h.x + d.x + 20) % 20, ny = (h.y + d.y + 20) % 20;
+      if (nx === food.x && ny === food.y) {
+        food = {x: Math.floor(Math.random()*20), y: Math.floor(Math.random()*20)};
+        if (Math.random() > 0.5) di = (di + 1) % 4;
+      } else { snake.pop(); }
+      snake.unshift({x:nx, y:ny});
+      if (Math.random() > 0.85) di = (di + (Math.random()>0.5?1:-1) + 4) % 4;
+      ctx.fillStyle = "#0c0c0f"; ctx.fillRect(0,0,200,200);
+      const sz = 10;
+      snake.forEach((s,i) => {
+        ctx.fillStyle = i===0 ? "#e8a020" : "#3a6a2a";
+        ctx.fillRect(s.x*sz, s.y*sz, sz-1, sz-1);
+      });
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(food.x*sz, food.y*sz, sz-1, sz-1);
+    }
+    setInterval(tick, 120);
+  </script>
+</body>
+</html>

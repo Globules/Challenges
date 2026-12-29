@@ -1,0 +1,23 @@
+From: IT Support <it-support@internal.corp>
+To: challenge@lab.internal
+Subject: Welcome to the bastion
+Date: Tue, 24 Mar 2026 08:12:00 +0000
+Message-ID: <177508244983.1908.1407108711388018535@internal.corp>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+Your jump host account has been created for the isolated validation environme=
+nt.
+
+Hostname: bastion
+Username: local_administrator
+Password : V7m#Q2p!L9x@R4kZ
+
+SSH access is enabled. Standard account restrictions apply and no administrat=
+ive permissions are granted by default.
+
+Regards,
+IT Support

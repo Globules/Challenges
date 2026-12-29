@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inventr — Order {{ proto.name }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Google tag (gtag.js) — vulnerable to prototype pollution via URL params -->
+  <script src="{{ url_for('static', filename='gtag.js') }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <p class="eyebrow">Order form</p>
+          <h1>Marcus Hale</h1>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="/">← Back to catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section">
+      <div class="order-layout">
+
+        <div class="order-summary">
+          <p class="eyebrow">You are ordering</p>
+          <h2>{{ proto.name }}</h2>
+          <p class="proto-tagline">{{ proto.tagline }}</p>
+          <p>{{ proto.description }}</p>
+          <ul class="spec-list" style="margin-top:16px">
+            {% for s in proto.specs %}
+            <li>{{ s }}</li>
+            {% endfor %}
+          </ul>
+          <div class="order-meta">
+            <div><span class="meta-label">Price</span><strong>{{ proto.price }}</strong></div>
+            <div><span class="meta-label">Lead time</span><strong>{{ proto.lead }}</strong></div>
+            <div><span class="meta-label">Reference</span><strong>{{ proto.id }}</strong></div>
+          </div>
+        </div>
+
+        <form class="order-form" onsubmit="return false;">
+          <h3>Your details</h3>
+          <div class="form-row">
+            <label>Full name</label>
+            <input type="text" placeholder="Jane Smith">
+          </div>
+          <div class="form-row">
+            <label>Email</label>
+            <input type="email" placeholder="jane@example.com">
+          </div>
+          <div class="form-row">
+            <label>Company <span class="hint">(optional)</span></label>
+            <input type="text" placeholder="Acme Corp">
+          </div>
+          <div class="form-row">
+            <label>Shipping address</label>
+            <textarea rows="3" placeholder="Street, city, country…"></textarea>
+          </div>
+          <div class="form-row">
+            <label>Quantity</label>
+            <input type="number" value="1" min="1" max="50">
+          </div>
+          <div class="form-row">
+            <label>Notes <span class="hint">(custom config, colour, etc.)</span></label>
+            <textarea rows="3" placeholder="Any special requirements…"></textarea>
+          </div>
+          <button type="submit" class="primary-btn" style="width:100%">Submit order request</button>
+          <p class="hint" style="margin-top:12px;text-align:center">
+            Orders are confirmed by email within 48 h. No payment required at this stage.
+          </p>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

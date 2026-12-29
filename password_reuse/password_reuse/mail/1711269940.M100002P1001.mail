@@ -1,0 +1,20 @@
+From: Security Operations <secops@internal.corp>
+To: challenge@lab.internal
+Subject: Password policy reminder
+Date: Tue, 24 Mar 2026 13:29:00 +0000
+Message-ID: <177508244983.1908.16304847440831081948@internal.corp>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Team,
+
+This is a reminder that all privileged accounts must follow the current passw=
+ord policy and remain unique to the environment they protect.
+
+Do not reuse personal or shared credentials on production or lab systems.
+Do not store credentials in home directories, shell history, notes, or ticket=
+s.
+Report any policy drift through the normal security workflow.
+
+Security Operations

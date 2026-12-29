@@ -1,0 +1,11 @@
+{
+  "name": "cookie-admin-bot",
+  "version": "1.0.0",
+  "description": "Admin review bot for support transcripts",
+  "main": "bot.js",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "puppeteer-core": "^24.7.2"
+  }
+}
